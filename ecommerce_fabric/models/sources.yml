@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: source
+    database: ECSCAWarehouse
+    schema: dbo
+    description: "Source views in Warehouse pointing to Lakehouse raw tables"
+
+    tables:
+      - name: source_customers
+      - name: source_orders
+      - name: source_payments
+      - name: source_shipments
+      - name: source_returns

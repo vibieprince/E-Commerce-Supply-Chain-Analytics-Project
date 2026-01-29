@@ -1,0 +1,33 @@
+name: ecommerce_fabric
+version: '1.0.0'
+config-version: 2
+
+profile: ecommerce_fabric
+
+model-paths: ["models"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  ecommerce_fabric:
+    staging:
+      +materialized: view
+
+    bronze:
+      +materialized: view
+
+    silver:
+      +materialized: table
+
+    gold:
+      enabled: false
+      +materialized: table
+
+flags:
+  partial_parse: true

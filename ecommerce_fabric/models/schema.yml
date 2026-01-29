@@ -1,0 +1,252 @@
+version: 2
+
+models:
+
+  # ============================
+  # STAGING - CUSTOMERS
+  # ============================
+  - name: stg_customers
+    description: "Cleaned and standardized customer master data"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+      - name: email_id
+        tests:
+          - not_null
+
+      - name: account_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ACTIVE', 'INACTIVE', 'BLOCKED']
+
+      - name: is_active_customer
+        tests:
+          - not_null
+
+
+  # ============================
+  # STAGING - ORDERS
+  # ============================
+  - name: stg_orders
+    description: "Order-level transactional data with lifecycle flags"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: order_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['DELIVERED', 'CANCELLED', 'RETURNED']
+
+      - name: is_completed_order
+        tests:
+          - not_null
+
+      - name: is_failed_order
+        tests:
+          - not_null
+
+
+  # ============================
+  # STAGING - PAYMENTS
+  # ============================
+  - name: stg_payments
+    description: "Payment transactions mapped to orders"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: payment_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['SUCCESS', 'FAILED', 'REFUNDED']
+
+      - name: paid_amount
+        tests:
+          - not_null
+
+      - name: is_refunded
+        tests:
+          - not_null
+
+
+  # ============================
+  # STAGING - RETURNS
+  # ============================
+  - name: stg_returns
+    description: "Return events and refund information"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: refund_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['REFUNDED']
+
+      - name: refund_amount
+        tests:
+          - not_null
+
+
+  # ============================
+  # STAGING - SHIPMENTS
+  # ============================
+  - name: stg_shipments
+    description: "Shipment lifecycle and logistics performance data"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: shipment_status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['DELIVERED', 'RTO', 'NOT SHIPPED']
+
+      - name: logistics_partner
+        tests:
+          - not_null
+
+      - name: is_delivered
+        tests:
+          - not_null
+
+      - name: is_rto
+        tests:
+          - not_null
+
+      - name: is_not_shipped
+        tests:
+          - not_null
+
+  # ============================
+  # SILVER LAYER
+  # ============================
+
+  # ----------------------------
+  # DIMENSION TABLES
+  # ----------------------------
+
+  - name: dim_customers
+    description: "Customer dimension table with demographics and account status"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+      - name: is_active_account
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: is_blocked_account
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+  # ----------------------------
+  # FACT TABLES
+  # ----------------------------
+
+  - name: fact_orders_clean
+    description: "Cleaned and standardized orders fact table"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: order_amount
+        tests:
+          - not_null
+
+      - name: quantity
+        tests:
+          - not_null
+
+  # ----------------------------
+  # CUSTOMER FEATURE TABLES
+  # ----------------------------
+
+  - name: customer_order_features
+    description: "Aggregated customer order behavior features"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+      - name: total_orders
+        tests:
+          - not_null
+
+  - name: customer_payment_features
+    description: "Customer payment reliability and trust metrics"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: customer_return_features
+    description: "Customer return intent and dissatisfaction indicators"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: customer_fulfillment_features
+    description: "Delivery experience and SLA performance metrics"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  # ----------------------------
+  # FINAL ML TABLE
+  # ----------------------------
+
+  - name: silver_customer_features
+    description: "Final ML-ready customer feature table"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+      - name: is_loyal_customer
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
