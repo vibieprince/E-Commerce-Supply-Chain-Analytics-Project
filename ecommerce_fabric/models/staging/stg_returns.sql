@@ -1,8 +1,3 @@
-{{ config(
-    materialized = 'view',
-    alias = 'stg_returns'
-) }}
-
 select
     -- Identifiers
     order_id,

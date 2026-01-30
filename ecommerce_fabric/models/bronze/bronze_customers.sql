@@ -1,8 +1,3 @@
-{{ config(
-    materialized = 'view',
-    alias = 'bronze_customers'
-) }}
-
 select
     customer_id,
     first_name,

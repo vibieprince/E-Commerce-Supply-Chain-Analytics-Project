@@ -1,8 +1,3 @@
-{{ config(
-    materialized = 'view',
-    alias = 'bronze_orders'
-) }}
-
 select
     -- Identifiers
     order_id,

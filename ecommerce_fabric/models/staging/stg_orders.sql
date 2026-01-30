@@ -1,8 +1,3 @@
-{{ config(
-    materialized = 'view',
-    alias = 'stg_orders'
-) }}
-
 select
     -- Primary identifiers
     order_id,
@@ -22,7 +17,7 @@ select
     -- Order status (normalized)
     upper(order_status) as order_status,
 
-    -- ✅ Derived flags (used everywhere later)
+    -- Derived flags (used everywhere later)
     case 
         when upper(order_status) = 'DELIVERED' then 1 
         else 0 
@@ -38,7 +33,7 @@ select
         else 0 
     end as is_cancelled,
 
-    -- ❗ Business-critical flag
+    -- Business-critical flag
     case
         when upper(order_status) in ('CANCELLED', 'RETURNED') then 1
         else 0

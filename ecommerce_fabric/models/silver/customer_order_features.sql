@@ -1,7 +1,5 @@
 -- Purpose: Frequency + monetary behavior (CORE loyalty signals)
 
-{{ config(materialized='table', alias='customer_order_features') }}
-
 with orders as (
     select
         customer_id,
@@ -19,17 +17,13 @@ aggregates as (
     select
         customer_id,
 
-        /* -------------------------------
-           Frequency & monetary signals
-           ------------------------------- */
+        --    Frequency & monetary signals
         count(*) as total_orders,
         sum(order_amount) as total_order_value,
         avg(order_amount) as avg_order_value,
         sum(quantity) as total_quantity_ordered,
 
-        /* -------------------------------
-           Outcome counts
-           ------------------------------- */
+        --    Outcome counts
         sum(is_delivered) as delivered_orders,
         sum(is_returned)  as returned_orders,
         sum(is_cancelled) as cancelled_orders,
@@ -47,9 +41,8 @@ reference_date as (
 select
     a.customer_id,
 
-    /* -------------------------------
-       Base metrics
-       ------------------------------- */
+    --    Base metrics 
+
     a.total_orders,
     a.total_order_value,
     a.avg_order_value,
@@ -58,9 +51,7 @@ select
     a.returned_orders,
     a.cancelled_orders,
 
-    /* -------------------------------
-       SAFE behavioral rates (bounded between 0 and 1)
-       ------------------------------- */
+    --    SAFE behavioral rates (bounded between 0 and 1)
 
     -- Cancelled / total (bounded)
     case
@@ -98,9 +89,8 @@ select
         else 0
     end as return_rate,
 
-    /* -------------------------------
-       Recency (dataset-aware)
-       ------------------------------- */
+    --    Recency (dataset-aware)
+    
     datediff(
         day,
         a.last_order_date,

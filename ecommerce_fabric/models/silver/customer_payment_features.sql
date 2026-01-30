@@ -1,12 +1,9 @@
 -- Purpose: Financial trust & payment reliability
-{{ config(materialized='table', alias='customer_payment_features') }}
 
 select
     o.customer_id,
 
-    /* -------------------------------
-       Payment volume & value
-       ------------------------------- */
+    --    Payment volume & value 
 
     count(*) as total_payment_attempts,
 
@@ -15,9 +12,7 @@ select
 
     avg(p.paid_amount) as avg_payment_amount,
 
-    /* -------------------------------
-       Payment outcome counts
-       ------------------------------- */
+    --    Payment outcome counts 
 
     sum(case when p.is_payment_successful = 1 then 1 else 0 end)
         as successful_payments,
@@ -28,9 +23,7 @@ select
     sum(case when p.is_payment_successful = 0 then 1 else 0 end)
         as failed_payments,
 
-    /* -------------------------------
-       Payment reliability metrics
-       ------------------------------- */
+    --    Payment reliability metrics 
 
     -- Success = NOT failed (refunds are still initial success)
     cast(

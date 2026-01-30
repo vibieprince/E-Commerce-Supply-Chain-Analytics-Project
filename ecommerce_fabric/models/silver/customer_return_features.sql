@@ -1,12 +1,9 @@
 -- Purpose: Customer intent & dissatisfaction patterns
-{{ config(materialized='table', alias='customer_return_features') }}
 
 select
     o.customer_id,
 
-    /* -------------------------------
-       Return volume & value
-       ------------------------------- */
+    --    Return volume & value 
 
     count(*) as total_returns,
 
@@ -14,9 +11,7 @@ select
 
     avg(r.refund_amount) as avg_refund_amount,
 
-    /* -------------------------------
-       Return reason breakdown
-       ------------------------------- */
+    --    Return reason breakdown 
 
     sum(case when r.is_quality_issue = 1 then 1 else 0 end)
         as quality_related_returns,
@@ -27,9 +22,7 @@ select
     sum(case when r.is_customer_driven_return = 1 then 1 else 0 end)
         as customer_driven_returns,
 
-    /* -------------------------------
-       Return composition ratios
-       ------------------------------- */
+    --    Return composition ratios 
 
     cast(
         sum(case when r.is_quality_issue = 1 then 1 else 0 end)

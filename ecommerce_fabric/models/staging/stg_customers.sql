@@ -1,8 +1,3 @@
-{{ config(
-    materialized='view',
-    alias='stg_customers'
-) }}
-
 select
     -- Primary key
     customer_id,

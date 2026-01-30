@@ -1,7 +1,5 @@
 -- Purpose: Canonical order fact table (used by all aggregations)
 
-{{ config(materialized='table', alias='fact_orders_clean') }}
-
 select
     order_id,
     customer_id,

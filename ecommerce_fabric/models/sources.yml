@@ -12,3 +12,28 @@ sources:
       - name: source_payments
       - name: source_shipments
       - name: source_returns
+
+  - name: ml_outputs
+    description: "Machine learning outputs generated via Fabric notebooks"
+    database: ECSCAWarehouse
+    schema: dbo
+
+    tables:
+      - name: gold_customer_ml_features
+        description: >
+          ML-enriched customer features including clustering,
+          behavioral segmentation, and loyalty signals.
+        columns:
+          - name: customer_id
+            tests:
+              - not_null
+              - unique
+
+          - name: customer_cluster
+            tests:
+              - not_null
+
+          - name: customer_segment
+            tests:
+              - not_null
+              

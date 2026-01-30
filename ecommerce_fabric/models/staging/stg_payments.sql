@@ -1,8 +1,3 @@
-{{ config(
-    materialized='view',
-    alias='stg_payments'
-) }}
-
 select
     -- Join key
     order_id,

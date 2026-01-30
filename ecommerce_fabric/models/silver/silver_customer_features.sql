@@ -1,12 +1,9 @@
 -- Purpose: FINAL JOINED FEATURE SET (Customer-level ML table)
-{{ config(materialized='table', alias='silver_customer_features') }}
 
 select
     c.customer_id,
 
-    /* -------------------------------
-       Identity & demographics
-       ------------------------------- */
+      --  Identity & demographics 
 
     c.gender,
     c.customer_age,
@@ -15,9 +12,7 @@ select
     c.device_type,
     c.is_premium_member,
 
-    /* -------------------------------
-       Order behavior
-       ------------------------------- */
+      --  Order behavior 
 
     coalesce(o.total_orders, 0)              as total_orders,
     coalesce(o.avg_order_value, 0)           as avg_order_value,
@@ -25,30 +20,22 @@ select
     coalesce(o.cancellation_rate, 0)         as cancellation_rate,
     o.days_since_last_order,   -- keep NULL if no orders
 
-    /* -------------------------------
-       Payment behavior
-       ------------------------------- */
+      --  Payment behavior 
 
     coalesce(p.payment_success_rate, 0)      as payment_success_rate,
     coalesce(p.total_paid_amount, 0)         as total_paid_amount,
 
-    /* -------------------------------
-       Return behavior
-       ------------------------------- */
+      --  Return behavior 
 
     coalesce(r.quality_issue_ratio, 0)        as quality_issue_ratio,
 
-    /* -------------------------------
-       Fulfillment behavior
-       ------------------------------- */
+      --  Fulfillment behavior 
 
     f.avg_delivery_days,   -- NULL means no delivered orders
     coalesce(f.delivery_completion_rate, 0)  as delivery_completion_rate,
     coalesce(f.delivery_quality_rate, 0)     as delivery_quality_rate,
 
-    /* -------------------------------
-       BUSINESS LABEL (heuristic, not ground truth)
-       ------------------------------- */
+      --  BUSINESS LABEL (heuristic, not ground truth) 
 
     case
         when coalesce(o.total_orders, 0) >= 3

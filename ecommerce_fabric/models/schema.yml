@@ -22,9 +22,13 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['ACTIVE', 'INACTIVE', 'BLOCKED']
+                values: ['Active', 'Inactive', 'Blocked']
 
-      - name: is_active_customer
+      - name: is_active_account
+        tests:
+          - not_null
+
+      - name: is_blocked_account
         tests:
           - not_null
 
@@ -51,11 +55,19 @@ models:
               arguments:
                 values: ['DELIVERED', 'CANCELLED', 'RETURNED']
 
-      - name: is_completed_order
+      - name: is_delivered
         tests:
           - not_null
 
       - name: is_failed_order
+        tests:
+          - not_null
+        
+      - name: is_returned
+        tests:
+          - not_null
+        
+      - name: is_cancelled
         tests:
           - not_null
 
@@ -75,7 +87,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['SUCCESS', 'FAILED', 'REFUNDED']
+                values: ['Success', 'Failed', 'Refunded']
 
       - name: paid_amount
         tests:
@@ -250,3 +262,30 @@ models:
           - accepted_values:
               arguments:
                 values: [0, 1]
+
+  - name: gold_customer_segments
+    description: "Business-facing customer segmentation table"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_segment
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - High Risk / Cancellation Prone
+                  - Low Value / One-time Customers
+                  - High Value but Return Heavy
+                  - Regular Reliable Customers
+
+  - name: gold_customer_360
+    description: "360-degree customer table enriched with ML signals"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+

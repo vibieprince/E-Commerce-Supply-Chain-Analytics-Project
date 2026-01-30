@@ -1,7 +1,5 @@
 -- Purpose: Identity + slow-changing attributes
 
-{{ config(materialized='table', alias='dim_customers') }}
-
 select
     customer_id,
 
