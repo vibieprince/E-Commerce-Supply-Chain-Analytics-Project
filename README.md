@@ -29,7 +29,7 @@ The system answers:
 | **Power BI** | How should the business act? |
 
 > **This dashboard is decision-oriented, not number-oriented.**
-
+![Microsoft Fabric](assets/Screenshot%202026-02-03%20104222.png)
 ---
 
 ## 🏗️ Architecture (End-to-End)
@@ -135,6 +135,8 @@ Notebook: `customer_segmentation_ml.ipynb`
 - gold_customer_segments
 - gold_customer_ml_features
 
+
+![Layers](assets/Screenshot%202026-02-03%20133225.png)
 ---
 
 ## 📊 Power BI Dashboard
@@ -146,7 +148,7 @@ Notebook: `customer_segmentation_ml.ipynb`
 4. Customer 360  
 5. Business Actions  
 
-*(Add screenshots here)*
+**[Download the Full Dashboard (PDF)](assets/E%20Commerce%20Supply%20Chain%20Analytics.pdf)**
 
 ---
 
@@ -157,6 +159,7 @@ Notebook: `customer_segmentation_ml.ipynb`
 - Rate sanity checks
 - ML output validation
 
+![Data Build Tool](assets/Screenshot%20(190).png)
 ---
 
 ## 🚀 Key Outcomes
