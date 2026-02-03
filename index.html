@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Analytics | Prince Singh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #050505; color: #f8fafc; }
+    .glass { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: all 0.8s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .nav-link.active { color: #34d399; font-weight: 700; position: relative; }
+    .nav-link.active::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; background: #34d399; border-radius: 50%; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <main class="relative z-10 max-w-5xl mx-auto px-6 pt-40 pb-24">
+    
+    <section class="reveal mb-20 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">E-Commerce Supply Chain <span class="text-emerald-400">Analytics Project</span></h1>
+      <p class="text-slate-400 text-lg max-w-3xl mx-auto leading-relaxed">
+        An end-to-end analytics engineering system transforming raw operational data into 
+        executive-level business intelligence using dbt, Microsoft Fabric, and Machine Learning.
+      </p>
+      <br> <br>
+
+      <h2 class="text-xs font-bold tracking-[0.3em] text-center text-emerald-500 uppercase mb-12">Project Pipeline</h2>
+
+      <div class="mt-12 glass rounded-3xl p-4 md:p-8 border-emerald-500/20 shadow-2xl shadow-emerald-500/5">
+        <div class="relative rounded-2xl overflow-hidden bg-black/40 flex items-center justify-center">
+          <img src="assets/Project Pipeline.png" alt="E-Commerce Supply Chain Data Pipeline Architecture" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+    </section>
+
+    <section class="reveal grid md:grid-cols-2 gap-12 mb-24">
+      <div>
+        <h2 class="text-xs font-bold tracking-[0.3em] text-emerald-500 uppercase mb-4">The Challenge</h2>
+        <h3 class="text-3xl font-bold mb-6">Transforming Chaos into Strategy</h3>
+        <p class="text-slate-400 leading-relaxed mb-6">
+          Supply chain data is often messy, siloed, and reactive. This project simulates a real-world enterprise environment where operational data from different sources is centralized and processed.
+        </p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass p-4 rounded-xl">
+             <i data-lucide="database" class="text-emerald-400 w-5 h-5 mb-2"></i>
+             <p class="text-white text-sm font-bold">Fabric Warehouse</p>
+          </div>
+          <div class="glass p-4 rounded-xl">
+             <i data-lucide="git-branch" class="text-emerald-400 w-5 h-5 mb-2"></i>
+             <p class="text-white text-sm font-bold">dbt Modeling</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass p-8 rounded-3xl border-white/5">
+        <h2 class="text-xs font-bold tracking-[0.3em] text-emerald-500 uppercase mb-4">Project Scope</h2>
+        <ul class="space-y-4">
+          <li class="flex gap-3 items-start text-slate-300">
+            <i data-lucide="check-circle-2" class="text-emerald-400 w-5 h-5 mt-1 shrink-0"></i>
+            <span><strong>Medallion Architecture:</strong> Built a robust pipeline on Microsoft Fabric.</span>
+          </li>
+          <li class="flex gap-3 items-start text-slate-300">
+            <i data-lucide="check-circle-2" class="text-emerald-400 w-5 h-5 mt-1 shrink-0"></i>
+            <span><strong>Feature Engineering:</strong> Derived risk metrics and customer behavior scoring.</span>
+          </li>
+          <li class="flex gap-3 items-start text-slate-300">
+            <i data-lucide="check-circle-2" class="text-emerald-400 w-5 h-5 mt-1 shrink-0"></i>
+            <span><strong>ML Segmentation:</strong> Applied unsupervised learning for customer risk tiering.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="reveal mb-24">
+      <h2 class="text-xs font-bold tracking-[0.3em] text-center text-emerald-500 uppercase mb-12">Project Deliverables</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="assets/E Commerce Supply Chain Analytics.pdf" target="_blank" class="glass p-8 rounded-3xl group hover:border-emerald-500/50 transition-all text-center">
+          <i data-lucide="layout" class="w-10 h-10 mx-auto mb-4 text-slate-500 group-hover:text-emerald-400 transition-colors"></i>
+          <h4 class="font-bold mb-2">Executive Dashboard</h4>
+          <p class="text-xs text-slate-400 mb-6">PDF Preview of BI Dashboards</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">View PDF →</span>
+        </a>
+
+        <a href="assets/E commerce Sales Analytics.pbix" download class="glass p-8 rounded-3xl group hover:border-sky-500/50 transition-all text-center">
+          <i data-lucide="pie-chart" class="w-10 h-10 mx-auto mb-4 text-slate-500 group-hover:text-sky-400 transition-colors"></i>
+          <h4 class="font-bold mb-2">Power BI File</h4>
+          <p class="text-xs text-slate-400 mb-6">Interact with the local PBIX</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Download .PBIX →</span>
+        </a>
+
+        <a href="https://github.com/vibieprince/E-Commerce-Supply-Chain-Analytics-Project" target="_blank" class="glass p-8 rounded-3xl group hover:border-white/50 transition-all text-center">
+          <i data-lucide="github" class="w-10 h-10 mx-auto mb-4 text-slate-500 group-hover:text-white transition-colors"></i>
+          <h4 class="font-bold mb-2">Source Code</h4>
+          <p class="text-xs text-slate-400 mb-6">Explore the dbt + Python code</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-white">GitHub Repo →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="reveal">
+  <div class="text-center mb-16">
+    <h2 class="text-xs font-bold tracking-[0.3em] text-emerald-500 uppercase mb-2">
+      Business Insights
+    </h2>
+    <h3 class="text-3xl font-bold">
+      Questions Answered Through Data
+    </h3>
+  </div>
+
+  <div class="space-y-6 max-w-4xl mx-auto">
+
+    <!-- Q1 -->
+    <div class="glass p-6 rounded-2xl border-white/5">
+      <div class="flex items-start gap-4">
+        <div class="bg-emerald-500/10 p-2 rounded-lg text-emerald-400 text-sm font-bold">Q1</div>
+        <div>
+          <h4 class="text-lg font-bold text-white mb-2">
+            Who are our most valuable customers?
+          </h4>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            The <strong>Regular Reliable Customers</strong> segment is the most valuable.
+            Although they are not the largest group, they contribute the
+            <strong>highest share of total revenue (~₹2.19M)</strong>,
+            have the <strong>highest order frequency</strong>,
+            <strong>near-zero return and cancellation rates</strong>,
+            and the <strong>best payment success rate</strong>.
+            This makes them the safest and most profitable segment for long-term growth.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="glass p-6 rounded-2xl border-white/5">
+      <div class="flex items-start gap-4">
+        <div class="bg-emerald-500/10 p-2 rounded-lg text-emerald-400 text-sm font-bold">Q2</div>
+        <div>
+          <h4 class="text-lg font-bold text-white mb-2">
+            Which customers are causing operational losses?
+          </h4>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            The <strong>High Value but Return Heavy</strong> and
+            <strong>High Risk / Cancellation Prone</strong> segments are the primary sources of loss.
+            Despite placing multiple orders, these customers show
+            <strong>return rates close to 100%</strong> or
+            <strong>very high cancellation behavior</strong>.
+            This directly leads to <strong>₹260K+ revenue lost due to returns</strong>,
+            as highlighted in the Risk & Loss Analysis page.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="glass p-6 rounded-2xl border-white/5">
+      <div class="flex items-start gap-4">
+        <div class="bg-emerald-500/10 p-2 rounded-lg text-emerald-400 text-sm font-bold">Q3</div>
+        <div>
+          <h4 class="text-lg font-bold text-white mb-2">
+            How do delivery and logistics impact customer behavior?
+          </h4>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Delivery performance has a visible impact on customer quality.
+            The dashboard shows that customers with
+            <strong>average delivery times above ~3.5 days</strong>
+            tend to have <strong>lower delivery quality scores</strong>
+            and are more likely to fall into
+            <strong>high-risk or return-heavy segments</strong>.
+            Faster deliveries (around 2–2.5 days) correlate strongly with
+            <strong>higher loyalty and lower return behavior</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="glass p-6 rounded-2xl border-white/5">
+      <div class="flex items-start gap-4">
+        <div class="bg-emerald-500/10 p-2 rounded-lg text-emerald-400 text-sm font-bold">Q4</div>
+        <div>
+          <h4 class="text-lg font-bold text-white mb-2">
+            Who should we retain, fix, or restrict?
+          </h4>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Using a composite <strong>Customer Risk Score</strong>,
+            customers were classified into clear action buckets:
+            <strong>Retention Candidates (28)</strong> with high loyalty and low risk,
+            <strong>Fix Candidates (23)</strong> who generate revenue but suffer from delivery or payment issues,
+            and <strong>High Risk Customers (84)</strong> who show extreme return or cancellation behavior.
+            This enables precise, action-oriented decisions instead of blanket policies.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="glass p-6 rounded-2xl border-white/5">
+      <div class="flex items-start gap-4">
+        <div class="bg-emerald-500/10 p-2 rounded-lg text-emerald-400 text-sm font-bold">Q5</div>
+        <div>
+          <h4 class="text-lg font-bold text-white mb-2">
+            Where does our revenue actually sit relative to customer risk?
+          </h4>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            The Risk vs Revenue analysis reveals that
+            <strong>most revenue comes from low-risk customers</strong>,
+            while <strong>high-risk customers contribute very little revenue</strong>
+            despite consuming significant operational effort.
+            This clearly supports a strategy of
+            <strong>retaining low-risk customers, fixing mid-risk customers,
+            and restricting high-risk customers</strong> to protect margins.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  </main>
+
+  <footer id="contact" class=" pb-40 text-center reveal">
+
+  <!-- Social icons -->
+  <div class="mt-10 flex justify-center gap-4">
+    <a href="mailto:prince.devds@gmail.com" target="_blank"
+       class="glass glow p-3 rounded-lg text-slate-400 hover:text-white transition">
+      <i data-lucide="mail" class="w-5 h-5"></i>
+    </a>
+
+    <a href="https://github.com/vibieprince" target="_blank"
+       class="glass glow p-3 rounded-lg text-slate-400 hover:text-white transition">
+      <i data-lucide="github" class="w-5 h-5"></i>
+    </a>
+
+    <a href="https://instagram.com/vibieprince" target="_blank"
+       class="glass glow p-3 rounded-lg text-slate-400 hover:text-pink-400 transition">
+      <i data-lucide="instagram" class="w-5 h-5"></i>
+    </a>
+
+    <a href="https://wa.me/919560730326" target="_blank"
+       class="glass glow p-3 rounded-lg text-slate-400 hover:text-emerald-400 transition">
+      <i data-lucide="message-circle" class="w-5 h-5"></i>
+    </a>
+
+    <a href="https://linkedin.com/in/vibieprince" target="_blank"
+       class="glass glow p-3 rounded-lg text-slate-400 hover:text-emerald-400 transition">
+      <i data-lucide="linkedin" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <p class="mt-20 text-slate-500 text-[10px] uppercase tracking-[0.5em]">
+    © 2026 Prince Singh
+  </p>
+</footer>
+
+  <script>
+    lucide.createIcons();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("show"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
