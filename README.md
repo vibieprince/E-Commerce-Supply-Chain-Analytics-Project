@@ -34,16 +34,7 @@ The system answers:
 
 ## 🏗️ Architecture (End-to-End)
 
-```mermaid
-flowchart LR
-    A[Raw CSV / Source Tables] --> B[Bronze Layer - dbt]
-    B --> C[Silver Layer - Feature Engineering]
-    C --> D[ML Notebook - Python]
-    D --> E[Gold ML Outputs]
-    C --> F[Gold Customer 360]
-    E --> F
-    F --> G[Power BI Dashboards]
-```
+![Architecture](assets/Project%20Pipeline.png)
 
 ---
 
